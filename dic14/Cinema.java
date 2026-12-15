@@ -1,27 +1,50 @@
 package dic14;
 
-
-
 public class Cinema {
-
 
     private int totale;
 
+    private int[] sinistra;
+    private int[] centro;
+    private int[] destra;
 
-    private int[] sinistra = new int[100];
-    private int[] centro = new int[100];
-    private int[] destra = new int[100];
-
-    
     public void setTotale(int totale) {
-        if (totale > 0 && totale <= 300) {
+        if (totale >= 0 && totale <= 300) {
             this.totale = totale;
+
+            int sp = totale / 3 ;
+            int cp = totale / 3 ;
+            int dp = totale / 3 ;
+
+            if (totale % 3 >= 1) {
+                cp++;
+            }
+
+            if (totale % 3 == 2) {
+                dp++;
+            }
+
+            sinistra = new int[sp];
+            centro = new int[cp];
+            destra = new int[dp];
+
+        } else {
+            System.out.println("Errore");
         }
     }
 
-    
-    public void assegnaPosti() {
+    public int[] getSinistra() {
+        return sinistra;
+    }
+    public int[] getCentro() {
+        return centro;
+    }
 
+    public int[] getDestra() {
+        return destra;
+    }
+
+    public void assegnaPosti() {
         int a = 1;
 
         int s = 0;
@@ -34,7 +57,7 @@ public class Cinema {
                 sinistra[s] = a;
                 s++;
             }
-            if (a % 3 == 1) {
+            else if (a % 3 == 1) {
                 centro[c] = a;
                 c++;
             }
@@ -45,34 +68,25 @@ public class Cinema {
 
             a++;
         }
+    }
 
-        
+    public void stampa() {
+
         System.out.print("Zona sinistra: ");
-
-        for (int i = 0; i < s; i++) {
+        for (int i = 0; i < sinistra.length; i++) {
             System.out.print(sinistra[i] + " ");
         }
 
-        
-        System.out.print("\nZona centro: ");
-
-        for (int i = 0; i < c; i++) {
+        System.out.print("\nZona centrale: ");
+        for (int i = 0; i < centro.length; i++) {
             System.out.print(centro[i] + " ");
         }
 
-      
         System.out.print("\nZona destra: ");
-
-        for (int i = 0; i < d; i++) {
+        for (int i = 0; i < destra.length; i++) {
             System.out.print(destra[i] + " ");
         }
 
-  
-        System.out.println("\nAssegnati " + s + " posti a sinistra, "
-                + c + " al centro, " + d + " a destra.");
-
-        System.out.println("Totale " + totale + " spettatori.");
+        System.out.println("\nTotale spettatori: " + totale);
     }
 }
-
-
