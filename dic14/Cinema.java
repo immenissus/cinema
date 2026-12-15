@@ -1,92 +1,85 @@
+
 package dic14;
+
+import java.util.ArrayList;
 
 public class Cinema {
 
     private int totale;
 
-    private int[] sinistra;
-    private int[] centro;
-    private int[] destra;
+    private ArrayList<Integer> sinistra = new ArrayList<>();
+    private ArrayList<Integer> centro = new ArrayList<>();
+    private ArrayList<Integer> destra = new ArrayList<>();
 
+    // Setter
     public void setTotale(int totale) {
+
         if (totale >= 0 && totale <= 300) {
             this.totale = totale;
-
-            int sp = totale / 3 ;
-            int cp = totale / 3 ;
-            int dp = totale / 3 ;
-
-            if (totale % 3 >= 1) {
-                cp++;
-            }
-
-            if (totale % 3 == 2) {
-                dp++;
-            }
-
-            sinistra = new int[sp];
-            centro = new int[cp];
-            destra = new int[dp];
-
         } else {
-            System.out.println("Errore");
+            System.out.println("Errore: numero non valido!");
         }
     }
 
-    public int[] getSinistra() {
-        return sinistra;
-    }
-    public int[] getCentro() {
-        return centro;
+    // Metodi per aggiungere i biglietti
+    public void aggiungiSinistra(int numero) {
+        sinistra.add(numero);
     }
 
-    public int[] getDestra() {
-        return destra;
+    public void aggiungiCentro(int numero) {
+        centro.add(numero);
     }
 
+    public void aggiungiDestra(int numero) {
+        destra.add(numero);
+    }
+
+    // Getter: restituiscono una copia delle liste
+    public ArrayList<Integer> getSinistra() {
+        return new ArrayList<>(sinistra);
+    }
+
+    public ArrayList<Integer> getCentro() {
+        return new ArrayList<>(centro);
+    }
+
+    public ArrayList<Integer> getDestra() {
+        return new ArrayList<>(destra);
+    }
+
+    // Assegnazione dei biglietti
     public void assegnaPosti() {
-        int a = 1;
 
-        int s = 0;
-        int c = 0;
-        int d = 0;
+        int a = 1;
 
         while (a <= totale) {
 
             if (a % 3 == 0) {
-                sinistra[s] = a;
-                s++;
+                aggiungiSinistra(a);
             }
             else if (a % 3 == 1) {
-                centro[c] = a;
-                c++;
+                aggiungiCentro(a);
             }
             else {
-                destra[d] = a;
-                d++;
+                aggiungiDestra(a);
             }
 
             a++;
         }
     }
 
+    // Stampa dei risultati
     public void stampa() {
 
-        System.out.print("Zona sinistra: ");
-        for (int i = 0; i < sinistra.length; i++) {
-            System.out.print(sinistra[i] + " ");
-        }
+        System.out.println("Zona sinistra: " + sinistra);
+        System.out.println("Zona centrale: " + centro);
+        System.out.println("Zona destra: " + destra);
 
-        System.out.print("\nZona centrale: ");
-        for (int i = 0; i < centro.length; i++) {
-            System.out.print(centro[i] + " ");
-        }
+        System.out.println("Assegnati "
+                + sinistra.size() + " posti a sinistra, "
+                + centro.size() + " al centro, "
+                + destra.size() + " a destra.");
 
-        System.out.print("\nZona destra: ");
-        for (int i = 0; i < destra.length; i++) {
-            System.out.print(destra[i] + " ");
-        }
-
-        System.out.println("\nTotale spettatori: " + totale);
+        System.out.println("Totale " + totale + " spettatori.");
     }
 }
