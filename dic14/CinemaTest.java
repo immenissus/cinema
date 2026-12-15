@@ -19,6 +19,8 @@ public class CinemaTest {
 
         cinema.assegnaPosti();
 
+        cinema.stampa();
+
         input.close();
     }
 }
